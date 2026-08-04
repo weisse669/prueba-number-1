@@ -9,7 +9,7 @@
             margin: 0;
             padding: 0;
             font-family: Arial, sans-serif;
-            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
             height: 100vh;
             display: flex;
             justify-content: center;
@@ -21,13 +21,13 @@
             background: white;
             padding: 40px;
             border-radius: 20px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
             text-align: center;
             width: 90%;
             max-width: 400px;
         }
         h1 {
-            color: #ff4b72;
+            color: #2a5298;
             font-size: 24px;
             margin-bottom: 30px;
         }
@@ -48,9 +48,9 @@
             transition: all 0.2s ease;
         }
         #btn-yes {
-            background-color: #ff4b72;
+            background-color: #2a5298;
             color: white;
-            box-shadow: 0 4px 15px rgba(255, 75, 114, 0.4);
+            box-shadow: 0 4px 15px rgba(42, 82, 152, 0.4);
         }
         #btn-yes:hover {
             transform: scale(1.05);
@@ -66,18 +66,18 @@
             margin-bottom: 20px;
             text-align: left;
         }
-        label { display: block; margin-bottom: 5px; font-weight: bold; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; color: #2a5298;}
         input {
             width: 100%; padding: 10px; border: 2px solid #eee;
             border-radius: 10px; box-sizing: border-box; outline: none;
         }
-        #btn-submit { background-color: #ff4b72; color: white; width: 100%; margin-top: 10px; }
-        .success-message { color: #ff4b72; font-weight: bold; font-size: 20px; margin-top: 20px; }
+        #btn-submit { background-color: #2a5298; color: white; width: 100%; margin-top: 10px; }
+        .success-message { color: #2a5298; font-weight: bold; font-size: 18px; margin-top: 20px; }
     </style>
 </head>
 <body>
     <div id="step-1" class="container">
-        <h1>¿Te gustaría salir conmigo? ❤️</h1>
+        <h1>¿Te gustaría ratonear conmigo? 🎮🐁</h1>
         <div class="buttons">
             <button id="btn-yes">Sí</button>
             <button id="btn-no">No</button>
@@ -85,8 +85,9 @@
     </div>
 
     <div id="step-2" class="container hidden">
-        <h1>¡Sabía que dirías que sí! 🥰</h1>
-        <p style="margin-bottom: 20px;">Dime cuándo y dónde:</p>
+        <h1>¡Excelente decisión! 🕹️🔥</h1>
+        <p style="margin-bottom: 20px; color: #666;">Dime cuándo y a qué le damos:</p>
+        
         <div class="form-group">
             <label>Día/Mes:</label>
             <input type="date" id="fecha">
@@ -96,11 +97,12 @@
             <input type="time" id="hora">
         </div>
         <div class="form-group">
-            <label>Lugar:</label>
-            <input type="text" id="lugar" placeholder="Ej: un parque, el cine...">
+            <label>Juego:</label>
+            <input type="text" id="juego" placeholder="Ej: VALORANT, Roblox, Stardew Valley..."> 
         </div>
-        <button id="btn-submit">Confirmar Plan</button>
-        <div id="success-msg" class="success-message hidden">¡Plan guardado! Nos vemos ahí.</div>
+        
+        <button id="btn-submit">Confirmar y Enviar</button>
+        <div id="success-msg" class="success-message hidden">¡Listo! Abriendo WhatsApp...</div>
     </div>
 
     <script>
@@ -113,6 +115,7 @@
 
         let scale = 1;
 
+        // Movimiento del botón "No"
         const moveButton = () => {
             btnNo.style.position = 'absolute';
             const randomX = Math.floor(Math.random() * (window.innerWidth - btnNo.offsetWidth));
@@ -127,17 +130,37 @@
         btnNo.addEventListener('mouseover', moveButton);
         btnNo.addEventListener('touchstart', (e) => { e.preventDefault(); moveButton(); });
 
+        // Pasar al formulario
         btnYes.addEventListener('click', () => {
             step1.classList.add('hidden');
             step2.classList.remove('hidden');
         });
 
+        // Enviar a WhatsApp
         btnSubmit.addEventListener('click', () => {
-            if(document.getElementById('fecha').value && document.getElementById('hora').value && document.getElementById('lugar').value) {
+            const fecha = document.getElementById('fecha').value;
+            const hora = document.getElementById('hora').value;
+            const juego = document.getElementById('juego').value;
+
+            if(fecha && hora && juego) {
+                // 👇 PON TU NÚMERO DE TELÉFONO AQUÍ 👇
+                // Debe tener el código de país (56 para Chile) seguido de tu número, sin el signo + ni espacios.
+                const miNumero = "56976725495"; 
+
+                // Armamos el mensaje que te va a llegar
+                const mensaje = `¡Hola! Acepto la invitación para ratonear. 🎮🐁\n\n🗓️ Fecha: ${fecha}\n⏰ Hora: ${hora}\n🕹️ Juego: ${juego}`;
+                
+                // Creamos el enlace a la API de WhatsApp
+                const urlWhatsApp = `https://api.whatsapp.com/send?phone=${miNumero}&text=${encodeURIComponent(mensaje)}`;
+                
+                // Ocultamos el botón y mostramos el mensaje de éxito
                 btnSubmit.classList.add('hidden');
                 successMsg.classList.remove('hidden');
+
+                // Abrimos WhatsApp en una pestaña nueva
+                window.open(urlWhatsApp, '_blank');
             } else {
-                alert("Por favor, llena todos los campos.");
+                alert("¡Faltan datos! Llena todos los campos para empezar a jugar.");
             }
         });
     </script>
